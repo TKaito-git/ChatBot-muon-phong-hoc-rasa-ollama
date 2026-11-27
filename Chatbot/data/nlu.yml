@@ -1,0 +1,112 @@
+version: "3.1"
+nlu:
+- intent: chao_hoi
+  examples: |
+    - xin chào
+    - chào bot
+    - hello
+    - hi
+    - có ai hỗ trợ không
+
+- intent: hoi_phong_trong
+  examples: |
+    - hiện tại còn phòng nào trống không
+    - kiểm tra phòng trống
+    - xem danh sách phòng sẵn sàng
+    - phòng nào đang trống
+
+- intent: hoi_vi_tri_phong
+  examples: |
+    - cho mình biết vị trí các phòng học
+    - phòng [301](so_phong) nằm ở đâu
+    - phòng [202](so_phong) ở tòa nào tầng mấy
+    - chỉ đường tới phòng [105](so_phong)
+
+- intent: hoi_thiet_bi_phong
+  examples: |
+    - phòng nào có [điều hòa](thiet_bi)
+    - tìm phòng có [máy chiếu](thiet_bi)
+    - phòng nào có điều hòa và máy chiếu
+
+- intent: hoi_suc_chua
+  examples: |
+    - phòng học tối đa bao nhiêu người
+    - sức chứa các phòng học
+    - tìm phòng cho nhóm 50 người
+    - phòng lớn nhất chứa được bao nhiêu người
+
+- intent: huong_dan_dat_phong
+  examples: |
+    - tôi muốn mượn phòng
+    - t muốn mượn phòng
+    - mình muốn mượn phòng học
+    - tôi muốn đặt phòng
+    - t muốn đặt phòng học
+    - cho tôi mượn phòng
+    - đăng ký mượn phòng
+    - làm sao để đặt phòng
+    - hướng dẫn đăng ký mượn phòng
+    - cách mượn phòng
+    - mượn phòng mới
+    - đặt phòng học như thế nào
+    - Tôi muốn mượn phòng học
+
+- intent: muon_ca_ngay_sv
+  examples: |
+    - có phòng nào cho mượn cả ngày không
+    - sinh viên có được mượn phòng cả ngày không
+    - mượn phòng từ sáng đến chiều
+
+- intent: muon_ca_ngay_gv
+  examples: |
+    - tôi là giảng viên, cần mượn phòng cả ngày
+    - giảng viên mượn phòng cả ngày như thế nào
+    - t là giảng viên, t cần mượn phòng cả ngày
+
+- intent: thu_tuc_tra_phong
+  examples: |
+    - thủ tục trả phòng
+    - cần làm gì sau khi dùng xong phòng
+    - quy trình trả phòng học
+
+- intent: hoi_quy_dinh
+  examples: |
+    - quy định mượn phòng học là gì
+    - Quy định mượn phòng là gì
+    - quy định
+    - chính sách mượn phòng
+    - cần đặt trước bao lâu
+
+- intent: bao_loi_thiet_bi
+  examples: |
+    - báo lỗi
+    - báo cáo lỗi thiết bị
+    - thiết bị gặp trục trặc trong quá trình sử dụng phòng
+    - phòng [210](so_phong) bị lỗi [máy chiếu](thiet_bi)
+    - phòng [103](so_phong) hỏng [điều hòa](thiet_bi)
+    - [micro](thiet_bi) phòng [305](so_phong) không nói được
+    - [máy chiếu](thiet_bi) bị hỏng
+
+- intent: yeu_cau_doi_phong
+  examples: |
+    - tôi muốn đổi phòng
+    - t muốn đổi phòng
+    - mình muốn đổi phòng học
+    - tôi muốn chuyển phòng
+    - t muốn chuyển sang phòng khác
+    - đổi phòng gấp
+    - đổi phòng giúp mình với
+    - hỗ trợ tìm và đổi sang phòng trống gần nhất
+    - chuyển sang phòng khác ngay bây giờ
+    - lớp mình đang ở phòng [231](so_phong) cần đổi phòng
+    - xin đổi sang phòng khác
+    - phòng hỏng nên cần đổi phòng
+
+- intent: cung_cap_thong_tin
+  examples: |
+    - [231](so_phong)
+    - [230](so_phong)
+    - [202](so_phong)
+    - phòng [230](so_phong)
+    - phòng [205](so_phong)
+    - mình ở phòng [103](so_phong)

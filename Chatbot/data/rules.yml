@@ -1,0 +1,77 @@
+version: "3.1"
+rules:
+- rule: Chào hỏi
+  steps:
+  - intent: chao_hoi
+  - action: utter_chao_hoi
+
+- rule: Hỏi phòng trống
+  steps:
+  - intent: hoi_phong_trong
+  - action: utter_hoi_phong_trong
+
+- rule: Hỏi vị trí phòng
+  steps:
+  - intent: hoi_vi_tri_phong
+  - action: utter_hoi_vi_tri_phong
+
+- rule: Hỏi thiết bị phòng
+  steps:
+  - intent: hoi_thiet_bi_phong
+  - action: utter_hoi_thiet_bi_phong
+
+- rule: Hỏi sức chứa
+  steps:
+  - intent: hoi_suc_chua
+  - action: utter_hoi_suc_chua
+
+- rule: Hướng dẫn đặt phòng
+  steps:
+  - intent: huong_dan_dat_phong
+  - action: utter_huong_dan_dat_phong
+
+- rule: Mượn cả ngày sinh viên
+  steps:
+  - intent: muon_ca_ngay_sv
+  - action: utter_muon_ca_ngay_sv
+
+- rule: Mượn cả ngày giảng viên
+  steps:
+  - intent: muon_ca_ngay_gv
+  - action: utter_muon_ca_ngay_gv
+
+- rule: Thủ tục trả phòng
+  steps:
+  - intent: thu_tuc_tra_phong
+  - action: utter_thu_tuc_tra_phong
+
+- rule: Hỏi quy định
+  steps:
+  - intent: hoi_quy_dinh
+  - action: utter_hoi_quy_dinh
+
+- rule: Báo lỗi thiết bị (gọi Python)
+  steps:
+  - intent: bao_loi_thiet_bi
+  - action: action_bao_loi_thiet_bi
+
+- rule: Kích hoạt form đổi phòng gấp
+  steps:
+  - intent: yeu_cau_doi_phong
+  - action: doi_phong_form
+  - active_loop: doi_phong_form
+
+- rule: Hoàn thành form đổi phòng gấp
+  condition:
+  - active_loop: doi_phong_form
+  steps:
+  - action: doi_phong_form
+  - active_loop: null
+  - slot_was_set:
+    - requested_slot: null
+  - action: action_xac_nhan_doi_phong
+
+- rule: Gọi LLM xử lý câu hỏi tự do
+  steps:
+  - intent: nlu_fallback
+  - action: action_hoi_llm

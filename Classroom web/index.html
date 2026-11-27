@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom System - Đăng ký mượn phòng</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+
+    <!-- Thanh điều hướng -->
+    <header class="navbar">
+        <div class="nav-brand">
+            <span class="brand-icon">🔑</span>
+            <span class="brand-title">Classroom System</span>
+        </div>
+        <div class="nav-user">
+            <div class="notif-btn" title="Thông báo">
+                🔔 <span class="notif-badge">22</span>
+            </div>
+            <div class="user-info">
+                <div class="user-name">student1</div>
+                <div class="user-role">STUDENT</div>
+            </div>
+            <div class="user-avatar">S</div>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="container">
+        <!-- Banner -->
+        <section class="hero-banner">
+            <div class="banner-icon">🚪</div>
+            <div>
+                <h1>Đăng ký mượn phòng</h1>
+                <p>Chọn phòng và điền thông tin để gửi yêu cầu.</p>
+            </div>
+        </section>
+
+        <!-- Thanh tiến trình 3 bước -->
+        <section class="stepper">
+            <div class="step active" id="step-indicator-1">
+                <span class="step-num">1</span>
+                <span class="step-label">Chọn phòng</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-indicator-2">
+                <span class="step-num">2</span>
+                <span class="step-label">Thông tin đặt</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step-indicator-3">
+                <span class="step-num">3</span>
+                <span class="step-label">Xác nhận</span>
+            </div>
+        </section>
+
+        <!-- BƯỚC 1: CHỌN PHÒNG -->
+        <section id="step-1" class="step-content active">
+            <div class="search-bar-row">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="searchInput" placeholder="Tìm theo tên hoặc vị trí phòng...">
+                </div>
+                <div class="room-count">
+                    <strong id="availableCount">10</strong> phòng sẵn sàng
+                </div>
+            </div>
+
+            <!-- Lưới danh sách phòng -->
+            <div class="room-grid" id="roomGrid"></div>
+
+            <!-- Phân trang -->
+            <div class="pagination" id="pagination"></div>
+        </section>
+
+        <!-- BƯỚC 2: THÔNG TIN ĐẶT -->
+        <section id="step-2" class="step-content">
+            <div class="form-card">
+                <h2>Thông tin mượn phòng <span id="selectedRoomTitle" class="highlight"></span></h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Ngày mượn</label>
+                        <input type="date" id="bookDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Ca học / Khung giờ</label>
+                        <select id="bookSlot">
+                            <option value="Ca 1 (07:00 - 09:30)">Ca 1 (07:00 - 09:30)</option>
+                            <option value="Ca 2 (09:40 - 12:10)">Ca 2 (09:40 - 12:10)</option>
+                            <option value="Ca 3 (13:00 - 15:30)">Ca 3 (13:00 - 15:30)</option>
+                            <option value="Ca 4 (15:40 - 18:10)">Ca 4 (15:40 - 18:10)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Số lượng người</label>
+                        <input type="number" id="bookPeople" value="15" min="1" max="100">
+                    </div>
+                    <div class="form-group full-width">
+                        <label>Mục đích sử dụng</label>
+                        <textarea id="bookPurpose" rows="3" placeholder="Ví dụ: Họp nhóm đồ án môn Tương tác người máy..."></textarea>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BƯỚC 3: XÁC NHẬN -->
+        <section id="step-3" class="step-content">
+            <div class="form-card">
+                <h2>Xác nhận yêu cầu mượn phòng</h2>
+                <div class="summary-box" id="bookingSummary"></div>
+            </div>
+        </section>
+
+        <!-- Thanh nút điều hướng dưới cùng -->
+        <div class="action-bar">
+            <button class="btn-secondary" id="btnBack" style="visibility: hidden;">← Quay lại</button>
+            <button class="btn-primary" id="btnNext" disabled>Tiếp theo →</button>
+        </div>
+    </main>
+
+    <!-- WIDGET CHATBOT -->
+    <button class="chat-fab" id="chatFab" title="Trợ lý ảo hỗ trợ mượn phòng">✨</button>
+
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-title-group">
+                <span class="status-dot"></span>
+                <div>
+                    <h4>Trợ lý Phòng Học</h4>
+                    <small id="chatModeLabel">Đang kết nối: Rasa API</small>
+                </div>
+            </div>
+            <div class="chat-controls">
+                <button class="mode-toggle" id="modeToggleBtn" title="Chuyển chế độ Rasa / Demo">Rasa</button>
+                <button class="chat-close" id="chatCloseBtn">✕</button>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">
+                Xin chào <b>student1</b>! Mình có thể giúp bạn kiểm tra phòng trống, hướng dẫn mượn phòng hoặc giải đáp quy định.
+            </div>
+        </div>
+
+        <div class="quick-replies">
+            <button class="quick-btn" data-msg="Kiểm tra phòng trống">Phòng trống</button>
+            <button class="quick-btn" data-msg="Tôi muốn mượn phòng học">Cách mượn phòng</button>
+            <button class="quick-btn" data-msg="Quy định mượn phòng là gì">Quy định</button>
+        </div>
+
+        <div class="chat-input-box">
+            <input type="text" id="chatInput" placeholder="Nhập câu hỏi của bạn..." autocomplete="off">
+            <button id="chatSendBtn">Gửi</button>
+        </div>
+    </div>
+
+    <!-- Import các file JS theo đúng thứ tự phụ thuộc -->
+    <script src="js/data.js"></script>
+    <script src="js/booking.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

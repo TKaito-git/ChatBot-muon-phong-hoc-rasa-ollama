@@ -1,0 +1,19 @@
+# Môi trường ảo Python
+venv/
+env/
+.venv/
+__pycache__/
+*.pyc
+
+# Thư mục model đã train của Rasa (rất nặng, thầy có thể tự chạy rasa train)
+models/
+.rasa/
+
+# Thư mục của Frontend (Next.js / Node)
+node_modules/
+.next/
+out/
+
+# File biến môi trường & cấu hình cá nhân
+.env
+.DS_Store

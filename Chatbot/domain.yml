@@ -1,0 +1,90 @@
+version: "3.1"
+
+intents:
+  - chao_hoi
+  - hoi_phong_trong
+  - hoi_vi_tri_phong
+  - hoi_thiet_bi_phong
+  - hoi_suc_chua
+  - huong_dan_dat_phong
+  - muon_ca_ngay_sv
+  - muon_ca_ngay_gv
+  - thu_tuc_tra_phong
+  - hoi_quy_dinh
+  - bao_loi_thiet_bi
+  - yeu_cau_doi_phong
+  - cung_cap_thong_tin
+
+entities:
+  - so_phong
+  - thiet_bi
+
+slots:
+  phong_hien_tai:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: so_phong
+        conditions:
+          - active_loop: doi_phong_form
+            requested_slot: phong_hien_tai
+      - type: from_text
+        conditions:
+          - active_loop: doi_phong_form
+            requested_slot: phong_hien_tai
+  phong_moi:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: so_phong
+        conditions:
+          - active_loop: doi_phong_form
+            requested_slot: phong_moi
+      - type: from_text
+        conditions:
+          - active_loop: doi_phong_form
+            requested_slot: phong_moi
+
+forms:
+  doi_phong_form:
+    required_slots:
+      - phong_hien_tai
+      - phong_moi
+
+responses:
+  utter_chao_hoi:
+    - text: "Xin chào! Mình là trợ lý hỗ trợ quản lý và đăng ký mượn phòng học. Bạn cần tìm phòng trống, xem quy định, báo lỗi thiết bị hay đổi phòng gấp?"
+  utter_hoi_phong_trong:
+    - text: "Hiện tại các phòng đang Sẵn sàng gồm: Tầng 1 (103, 104, 105, 111, 113), Tầng 2 (202, 203, 205, 206, 207), Tầng 3 (301, 302, 305), Tầng 4 (401)."
+  utter_hoi_vi_tri_phong:
+    - text: "Vị trí các phòng: 301, 302 nằm ở Tòa A - Tầng 3; 305 ở Tòa B - Tầng 3; 401 ở Tòa B - Tầng 4. Các phòng từ 103 đến 207 nằm tại khu giảng đường chính theo từng tầng tương ứng."
+  utter_hoi_thiet_bi_phong:
+    - text: "Các phòng khu vực mới như 301, 302 (Tòa A) và 305, 401 (Tòa B) đều được trang bị đầy đủ điều hòa và máy chiếu."
+  utter_hoi_suc_chua:
+    - text: "Sức chứa các phòng dao động từ 35 đến 80 người: Phòng nhỏ (35-45 người: 103-105, 205-207, 301, 302); Phòng vừa (50-60 người: 111, 113, 202, 203, 305); Phòng lớn (80 người: 401)."
+  utter_huong_dan_dat_phong:
+    - text: "Để đặt phòng, bạn thao tác 3 bước: 1. Chọn phòng Sẵn sàng trên hệ thống -> 2. Điền ngày, ca học, mục đích sử dụng -> 3. Xác nhận gửi yêu cầu (lưu ý đặt trước ít nhất 2 tiếng)."
+  utter_muon_ca_ngay_sv:
+    - text: "Tài khoản sinh viên chỉ được đặt tối đa 2 ca/ngày. Nếu cần mượn cả ngày cho sự kiện/hội thảo, bạn cần gửi đơn có xác nhận của Cố vấn học tập hoặc Đoàn - Hội."
+  utter_muon_ca_ngay_gv:
+    - text: "Chào thầy/cô! Tài khoản Giảng viên không giới hạn 2 ca/ngày và được ưu tiên mượn cả ngày. Thầy/cô vui lòng chọn các ca liên tiếp trong mục Đăng ký phòng."
+  utter_thu_tuc_tra_phong:
+    - text: "Thủ tục trả phòng gồm 4 bước: 1. Tắt hết đèn, quạt, điều hòa, máy chiếu -> 2. Dọn rác, xếp bàn ghế gọn gàng -> 3. Trả chìa khóa cho bảo vệ -> 4. Bấm 'Trả phòng' trên web."
+  utter_hoi_quy_dinh:
+    - text: "Quy định chung: Đặt trước ít nhất 2 tiếng, sinh viên tối đa 2 ca/ngày, giữ vệ sinh và tắt toàn bộ thiết bị điện trước khi rời phòng."
+  utter_ask_phong_hien_tai:
+    - text: "Để mình tìm phòng trống gần nhất, bạn cho mình biết số phòng hiện tại lớp bạn đang ngồi nhé!"
+  utter_ask_phong_moi:
+    - text: "Bạn muốn chốt chuyển sang phòng nào trong danh sách trên để mình cập nhật đổi lịch ngay?"
+
+actions:
+  - action_hoi_llm
+  - action_bao_loi_thiet_bi
+  - validate_doi_phong_form
+  - action_xac_nhan_doi_phong
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
