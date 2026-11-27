@@ -1,6 +1,12 @@
 # Xây Dựng Trợ Lý Ảo Chatbot Hỗ Trợ Mượn Phòng Học
 **Ứng dụng kiến trúc lai Rasa Framework và Local LLM (Ollama) cho hệ thống quản lý giảng đường**
 
+* **Học phần:** Tương tác Người - Máy (HCI)
+* **Sinh viên thực hiện:** Đào Thanh Tuấn – Lớp CNTT K45C
+* **Giảng viên hướng dẫn:** TS. Lê Quang Hùng
+
+---
+
 ## 1. Giới thiệu đề tài
 Hệ thống tích hợp trợ lý ảo hội thoại thông minh vào website quản lý và đăng ký mượn phòng học, giúp sinh viên và giảng viên tương tác bằng ngôn ngữ tự nhiên để tra cứu phòng trống, đổi phòng gấp, báo cáo sự cố thiết bị và giải đáp nội quy giảng đường.
 
@@ -40,3 +46,44 @@ ChatBot-muon-phong-hoc-rasa-ollama/
         ├── data.js           # Dữ liệu mẫu phòng học, lịch giảng đường
         ├── booking.js        # Nghiệp vụ đặt/quản lý phòng trên Web
         └── chatbot.js        # Logic gửi/nhận tin nhắn qua REST API & chế độ Offline
+```
+
+---
+
+## 3. Hướng dẫn cài đặt & vận hành
+
+### Yêu cầu môi trường
+* Python `3.8` – `3.10`
+* [Rasa Open Source](https://rasa.com/) (`pip install rasa`)
+* [Ollama](https://ollama.com/) chạy cục bộ với mô hình `qwen3.5:4b`
+
+### Các bước khởi chạy hệ thống
+
+**Bước 1: Khởi chạy Local LLM (Ollama)**
+```bash
+ollama run qwen3.5:4b
+```
+
+**Bước 2: Huấn luyện mô hình Rasa**
+Mở Terminal, di chuyển vào thư mục `Chatbot` và chạy lệnh huấn luyện:
+```bash
+cd Chatbot
+rasa train
+```
+
+**Bước 3: Khởi chạy Action Server (Cổng 5055)**
+Mở một cửa sổ Terminal thứ hai tại thư mục `Chatbot`:
+```bash
+cd Chatbot
+rasa run actions
+```
+
+**Bước 4: Mở Rasa REST API (Cổng 5005)**
+Mở một cửa sổ Terminal thứ ba tại thư mục `Chatbot`:
+```bash
+cd Chatbot
+rasa run --enable-api --cors "*"
+```
+
+**Bước 5: Khởi chạy giao diện Web**
+Mở tệp `Classroom web/index.html` trên trình duyệt (hoặc chạy qua Live Server) để bắt đầu tương tác với trợ lý ảo.
