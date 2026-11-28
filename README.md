@@ -1,11 +1,7 @@
 # Xây Dựng Trợ Lý Ảo Chatbot Hỗ Trợ Mượn Phòng Học
 **Ứng dụng kiến trúc lai Rasa Framework và Local LLM (Ollama) cho hệ thống quản lý giảng đường**
 
-* **Học phần:** Tương tác Người - Máy (HCI)
-* **Sinh viên thực hiện:** Đào Thanh Tuấn – Lớp CNTT K45C
-* **Giảng viên hướng dẫn:** TS. Lê Quang Hùng
 
----
 
 ## 1. Giới thiệu đề tài
 Hệ thống tích hợp trợ lý ảo hội thoại thông minh vào website quản lý và đăng ký mượn phòng học, giúp sinh viên và giảng viên tương tác bằng ngôn ngữ tự nhiên để tra cứu phòng trống, đổi phòng gấp, báo cáo sự cố thiết bị và giải đáp nội quy giảng đường.
